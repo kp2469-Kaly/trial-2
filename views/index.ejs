@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h1 class="display-4">Welcome to MixMaster</h1>
+            <p class="lead">Discover amazing cocktail recipes from around the world</p>
+        </div>
+    </div>
+
+    <% if (error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="card category-sidebar">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-funnel"></i> Categories</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <% categories.forEach(category => { %>
+                            <a href="/category/<%= category.strCategory %>" class="list-group-item list-group-item-action">
+                                <%= category.strCategory %>
+                            </a>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <% if (cocktail) { %>
+                <div class="card featured-cocktail">
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <img src="<%= cocktail.strDrinkThumb %>" class="img-fluid rounded-start h-100" alt="<%= cocktail.strDrink %>">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card-body">
+                                <h3 class="card-title">Featured Cocktail</h3>
+                                <h4><%= cocktail.strDrink %></h4>
+                                <p class="text-muted"><i class="bi bi-tag"></i> <%= cocktail.strCategory %> | <%= cocktail.strAlcoholic %></p>
+                                <p class="card-text"><%= cocktail.strInstructions ? cocktail.strInstructions.substring(0, 200) + '...' : '' %></p>
+                                <div class="d-flex gap-2">
+                                    <a href="/cocktail/<%= cocktail.idDrink %>" class="btn btn-primary">View Recipe</a>
+                                    <a href="/random" class="btn btn-outline-primary">Get Another Random</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h3 class="mb-3">Quick Actions</h3>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card text-center action-card">
+                                <div class="card-body">
+                                    <i class="bi bi-shuffle action-icon"></i>
+                                    <h5 class="card-title">Random Recipe</h5>
+                                    <p class="card-text">Discover a new cocktail</p>
+                                    <a href="/random" class="btn btn-sm btn-primary">Try Random</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center action-card">
+                                <div class="card-body">
+                                    <i class="bi bi-search action-icon"></i>
+                                    <h5 class="card-title">Search Cocktails</h5>
+                                    <p class="card-text">Find your favorite drink</p>
+                                    <form action="/search" method="POST">
+                                        <input type="text" name="searchQuery" class="form-control form-control-sm mb-2" placeholder="Enter name..." required>
+                                        <button type="submit" class="btn btn-sm btn-primary">Search</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center action-card">
+                                <div class="card-body">
+                                    <i class="bi bi-list-ul action-icon"></i>
+                                    <h5 class="card-title">Browse Categories</h5>
+                                    <p class="card-text">Explore by type</p>
+                                    <select class="form-select form-select-sm mb-2" onchange="window.location.href='/category/' + this.value">
+                                        <option selected>Choose...</option>
+                                        <% categories.forEach(category => { %>
+                                            <option value="<%= category.strCategory %>"><%= category.strCategory %></option>
+                                        <% }); %>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
